@@ -1,0 +1,294 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Trastuzumab emtansine (Kadcyla) after surgery</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@400;600;700&display=swap"><style>/* Layout concept: two US-Letter "clinic handout" pages. Front = what, when, how much it helps.
+   Back = what to watch for and who to call. One accent (immunotherapy amber) set against
+   a calm slate ink; red is reserved for the call-now box. Single paper look on purpose. */
+:root {
+  --ink: #1c2b39;          /* body text, headings */
+  --ink-soft: #4b5b6b;     /* secondary text */
+  --chemo: #5b7a99;        /* "doing well with chemo alone" */
+  --io: #e0912b;           /* immunotherapy accent: "extra people helped" */
+  --io-deep: #9a5a07;      /* accent text on paper (AA contrast) */
+  --rest: #d5dde5;         /* everyone else in an icon array */
+  --panel: #eef3f7;        /* quiet panel fill */
+  --rule: #cdd7e0;
+  --alarm: #b3261e;        /* call-now box only */
+  --alarm-wash: #fcecea;
+  --paper: #ffffff;
+  --desk: #e4e9ee;         /* web: the desk behind the sheets */
+  --f-display: "Lexend", "Inter", system-ui, sans-serif;
+  --f-body: "Atkinson Hyperlegible", "Inter", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+.sheet-root { font-family: var(--f-body); color: var(--ink); font-size: 10pt; line-height: 1.32; }
+.sheet-root h1, .sheet-root h2, .sheet-root h3 { font-family: var(--f-display); margin: 0; text-wrap: balance; color: var(--ink); }
+.sheet-root p { margin: 0; }
+.sheet-root ul { margin: 0; padding-left: 1.05em; }
+.sheet-root li { margin: 0 0 .18em; }
+.sheet-root li::marker { color: var(--chemo); }
+
+.page {
+  width: 8.5in; height: 11in; background: var(--paper);
+  padding: .4in .5in .34in; display: flex; flex-direction: column; gap: .12in;
+  position: relative; overflow: hidden;
+}
+.page > * { flex: none; }
+
+/* ---------- header ---------- */
+.masthead { display: grid; grid-template-columns: 1fr auto; gap: .2in; align-items: end;
+  padding-bottom: .1in; border-bottom: 2.5px solid var(--ink); }
+.eyebrow { font-family: var(--f-display); font-size: 8pt; letter-spacing: .09em; text-transform: uppercase; color: var(--io-deep); font-weight: 600; }
+.masthead h1 { font-size: 20pt; line-height: 1.08; font-weight: 600; letter-spacing: -.01em; margin-top: 3px; }
+.masthead .for { font-size: 10pt; color: var(--ink-soft); margin-top: 4px; }
+.mast-side { text-align: right; font-size: 8pt; color: var(--ink-soft); line-height: 1.4; }
+.mast-side .name-line { display: block; margin-top: 6px; border-bottom: 1px solid var(--rule); width: 1.7in; height: 16px; text-align: left; color: var(--ink-soft); }
+.page-tag { font-family: var(--f-display); font-size: 7.5pt; color: var(--ink-soft); letter-spacing: .06em; text-transform: uppercase; }
+
+/* ---------- section heads ---------- */
+.sec-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.sec-head h2 { font-size: 12.5pt; font-weight: 600; }
+.sec-head .hint { font-size: 8.5pt; color: var(--ink-soft); }
+
+/* ---------- what / why ---------- */
+.intro { display: grid; grid-template-columns: 1.05fr 1fr; gap: .22in; }
+.what ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 4px; }
+.what ol li { counter-increment: s; display: grid; grid-template-columns: 18px 1fr; gap: 6px; margin: 0; }
+.what ol li::before { content: counter(s); font-family: var(--f-display); font-weight: 600; font-size: 8.5pt;
+  width: 17px; height: 17px; border-radius: 50%; background: var(--ink); color: var(--paper);
+  display: grid; place-items: center; margin-top: 1px; }
+.whylist { display: grid; gap: 4px; }
+.why dt { display: inline; font-weight: 700; }
+.why dd { display: inline; margin: 0; }
+.why .row { margin: 0; }
+.note-line { margin-top: 6px; font-size: 8.8pt; color: var(--ink-soft); padding-left: 8px; border-left: 2px solid var(--rule); }
+
+/* ---------- timeline ---------- */
+.timeline { background: var(--panel); border-radius: 6px; padding: .14in .16in .12in; --tl-h: 50px; --tl-fs: 9.8pt; --tl-dot: 6px; }
+.timeline.solo { --tl-h: 66px; --tl-fs: 11pt; --tl-dot: 8px; }
+.timeline .sec-head h2 { font-size: 14pt; }
+.timeline .sec-head .hint { font-size: 9.5pt; }
+.tl-grid { display: grid; grid-template-columns: 1.3in 1fr; column-gap: 12px; row-gap: 8px; align-items: center; }
+.tl-label { font-size: 10pt; line-height: 1.2; }
+.tl-label b { font-family: var(--f-display); font-weight: 600; font-size: 12.5pt; display: block; }
+.tl-label span { color: var(--ink-soft); font-size: 9pt; }
+.tl-track { position: relative; height: var(--tl-h); }
+.tl-seg { position: absolute; top: 0; height: var(--tl-h); border-radius: 5px; display: flex; align-items: center; justify-content: center;
+  font-size: var(--tl-fs); font-weight: 700; line-height: 1.12; text-align: center; padding: 0 5px; }
+.tl-seg.neo { background: var(--ink); color: var(--paper); font-size: calc(var(--tl-fs) - 1pt); }
+.timeline.solo .tl-grid { grid-template-columns: 1fr; }
+.timeline.solo .tl-grid > .tl-label, .timeline.solo .tl-grid > div:empty { display: none; }
+.tl-seg.surg { background: var(--paper); border: 2px dashed var(--ink-soft); color: var(--ink); }
+.tl-seg.adj { background: var(--io); color: #2b1800; }
+.tl-seg .dots { position: absolute; bottom: 6px; left: 0; right: 0; display: flex; justify-content: space-around; padding: 0 4px; }
+.tl-seg .dots i { width: var(--tl-dot); height: var(--tl-dot); border-radius: 50%; background: currentColor; opacity: .8; }
+.tl-seg .txt { margin-top: calc(-1 * var(--tl-dot) - 6px); }
+.tl-axis { position: relative; height: 20px; margin-top: 2px; font-size: 9.5pt; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.tl-axis span { position: absolute; transform: translateX(-50%); top: 2px; white-space: nowrap; }
+.tl-axis span::before { content: ""; position: absolute; left: 50%; top: -6px; height: 5px; border-left: 1.5px solid var(--ink-soft); }
+.tl-foot { margin-top: 6px; font-size: 9.6pt; color: var(--ink); }
+.tl-detail { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 18px; margin-top: 10px; font-size: 10pt; }
+.tl-detail div { display: grid; grid-template-columns: auto 1fr; gap: 7px; }
+.swatch { width: 11px; height: 11px; border-radius: 2px; margin-top: 2px; display: inline-block; flex: none; }
+
+/* ---------- benefit ---------- */
+.benefit-intro { font-size: 9pt; color: var(--ink-soft); margin-bottom: 7px; }
+.arrays { display: grid; gap: .16in; }
+.arrays.n3 { grid-template-columns: repeat(3, 1fr); }
+.arrays.n2 { grid-template-columns: repeat(2, 1fr); }
+.arr-card { display: grid; gap: 5px; align-content: start; }
+.arr-card h3 { font-size: 10pt; font-weight: 600; line-height: 1.15; }
+.arr-card h3 small { display: block; font-family: var(--f-body); font-weight: 400; font-size: 8pt; color: var(--ink-soft); }
+.arr-card .icons { width: 100%; height: auto; display: block; }
+.arr-card .big { font-family: var(--f-display); font-size: 9.4pt; line-height: 1.25; }
+.arr-card .big b { font-weight: 600; }
+.arr-card .big .plus { color: var(--io-deep); font-weight: 700; }
+.mini { font-size: 8.6pt; color: var(--ink); border-top: 1px solid var(--rule); padding-top: 4px; display: grid; gap: 3px; }
+.mini .k { color: var(--ink-soft); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 8.4pt; margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.caveat { font-size: 8.4pt; color: var(--ink-soft); margin-top: 6px; }
+.facts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; margin-top: 8px; }
+.fact { background: var(--panel); border-radius: 5px; padding: 7px 9px; font-size: 8.8pt; line-height: 1.25; }
+.fact b { font-family: var(--f-display); font-weight: 600; display: block; font-size: 13pt; color: var(--ink); }
+.fact b em { font-style: normal; color: var(--ink-soft); font-weight: 400; font-size: 9pt; }
+
+/* ---------- back page ---------- */
+.se-grid { display: grid; grid-template-columns: 1fr 1.25fr .85fr; gap: .16in; }
+.se-col { display: grid; gap: 4px; font-size: 9pt; align-content: start; }
+.se-col .when { font-size: 7.8pt; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-soft); font-family: var(--f-display); }
+.se-col h3 { font-size: 10.5pt; font-weight: 600; padding-bottom: 3px; border-bottom: 2px solid var(--chemo); }
+.se-col.immune h3 { border-color: var(--io); }
+.se-col .lk { font-weight: 700; font-size: 8.6pt; margin-top: 2px; }
+.se-col ul { font-size: 8.8pt; }
+.organs { display: grid; gap: 2px; font-size: 8.8pt; }
+.organs div b { font-weight: 700; }
+.se-stat { font-size: 8.6pt; background: var(--panel); border-radius: 4px; padding: 5px 7px; }
+
+.callnow { border: 2.5px solid var(--alarm); border-radius: 7px; overflow: hidden; display: grid; grid-template-columns: 1fr; }
+.callnow .bar { background: var(--alarm); color: #fff; padding: 6px 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.callnow .bar h2 { color: #fff; font-size: 13pt; font-weight: 600; }
+.callnow .bar span { font-size: 9pt; font-weight: 700; }
+.callnow .body { padding: 8px 12px 9px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 18px; }
+.callnow ul { font-size: 9.4pt; display: contents; }
+.callnow li { margin: 0; list-style: none; position: relative; padding-left: 14px; }
+.callnow li::before { content: ""; position: absolute; left: 0; top: .42em; width: 7px; height: 7px; background: var(--alarm); border-radius: 1px; }
+.callnow .foot { grid-column: 1 / -1; margin-top: 4px; padding-top: 5px; border-top: 1px solid #efc6c2; font-size: 9pt; background: var(--alarm-wash); margin-inline: -12px; margin-bottom: -9px; padding: 6px 12px 7px; }
+.callnow .foot b { color: var(--alarm); }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: .22in; }
+.two ul { font-size: 9.2pt; }
+.qs li { list-style: none; position: relative; padding-left: 16px; }
+.qs ul { padding-left: 0; }
+.cols2 { columns: 2; column-gap: .3in; font-size: 9.2pt; }
+.cols2 li { break-inside: avoid; }
+.qs li::before { content: "?"; position: absolute; left: 0; top: 0; font-family: var(--f-display); font-weight: 700; color: var(--io-deep); }
+
+.contact { border: 1.5px solid var(--ink); border-radius: 6px; padding: 8px 12px 10px; }
+.contact h2 { font-size: 11pt; font-weight: 600; margin-bottom: 4px; }
+.contact .fields { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px 16px; }
+.contact .f { font-size: 7.8pt; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid var(--rule); padding-top: 15px; padding-bottom: 2px; }
+
+.refs { margin-top: auto; font-size: 6.9pt; color: var(--ink-soft); line-height: 1.3; border-top: 1px solid var(--rule); padding-top: 5px; }
+.refs ol { margin: 2px 0 0; padding-left: 1.3em; columns: 2; column-gap: .25in; }
+.refs li { break-inside: avoid; margin: 0 0 1px; }
+.refs .disc { margin-top: 3px; }
+.cite-mark { font-size: 6.5pt; vertical-align: super; color: var(--ink-soft); font-family: var(--f-body); font-weight: 400; }
+
+@page { size: Letter; margin: 0; }
+@media print {
+  html, body { background: #fff !important; margin: 0; padding: 0; }
+  .page { break-after: page; }
+  .page:last-child { break-after: auto; }
+  .no-print { display: none !important; }
+}
+
+/* Additions for the phased timeline (tools/build_phased.py). Loaded after sheet.css. */
+:root { --rt: #3f8f7a; --maint: #e0912b; --pause: #ffffff; }
+.timeline.phased { --tl-h: 74px; --tl-fs: 12pt; --tl-dot: 9px; }
+.timeline.phased .tl-axis { font-size: 10.5pt; }
+.timeline.phased .tl-detail { font-size: 10pt; }
+.ph-rows { display: grid; row-gap: 7px; }
+.ph-row { display: grid; grid-template-columns: 1fr; gap: 2px; }
+.ph-label { font-family: var(--f-display); font-size: 9pt; font-weight: 600; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+.ph-row.thin .tl-track, .ph-row.thin .tl-seg { height: 40px; }
+.ph-row.thin .tl-seg { font-size: 10.5pt; }
+.tl-seg.k-chemo { background: var(--ink); color: var(--paper); }
+.tl-seg.k-io, .tl-seg.k-maint { background: var(--io); color: #2b1800; }
+.tl-seg.k-rt { background: var(--rt); color: #fff; }
+.tl-seg.k-pause { background: var(--paper); border: 2px dashed var(--ink-soft); color: var(--ink); font-weight: 600; }
+.tl-seg.k-done { background: var(--rest); color: var(--ink); font-weight: 600; font-size: 10pt; }
+.tl-seg.k-drug { background: var(--chemo); color: #fff; }
+.tl-seg.open { border-top-right-radius: 0; border-bottom-right-radius: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 82%, rgba(0,0,0,.25)); mask-image: linear-gradient(90deg, #000 82%, rgba(0,0,0,.25)); }
+.tl-seg .pdots { position: absolute; bottom: 6px; left: 0; right: 0; height: var(--tl-dot); }
+.tl-seg .pdots i { position: absolute; width: var(--tl-dot); height: var(--tl-dot); margin-left: calc(var(--tl-dot) / -2); border-radius: 50%; background: currentColor; opacity: .85; }
+.ph-row.thin .tl-seg .txt { margin-top: 0; }
+.ph-row.thin .tl-seg .pdots { display: none; }
+.swatch.k-chemo { background: var(--ink); }
+.swatch.k-io, .swatch.k-maint { background: var(--io); }
+.swatch.k-rt { background: var(--rt); }
+.swatch.k-pause { background: #fff; border: 1.5px dashed var(--ink-soft); }
+.swatch.k-done { background: var(--rest); }
+.swatch.k-drug { background: var(--chemo); }
+.arrays.n1 { grid-template-columns: minmax(0, 1fr); max-width: 4.2in; }
+.arrays.n1 + .legend { }
+.se-grid.n2 { grid-template-columns: 1fr 1fr; }
+.se-grid.n3 { grid-template-columns: 1fr 1.2fr .9fr; }
+
+html,body{margin:0;background:#fff}</style></head><body><div class="sheet-root" id="sheet-adj-tdm1">
+<section class="page front" aria-label="Front page">
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">Know your regimen · Breast cancer · early stage · HER2-positive</div>
+      <h1>Trastuzumab emtansine (Kadcyla) after surgery</h1>
+      <p class="for">For HER2-positive breast cancer when some cancer was still found at surgery after treatment</p>
+    </div>
+    <div class="mast-side">
+      <span class="page-tag">Front</span>
+      <span class="name-line">Name:</span>
+    </div>
+  </header>
+
+  <div class="intro">
+    <div class="what">
+      <div class="sec-head"><h2>What is this treatment?</h2></div>
+      <ol><li><span>Trastuzumab emtansine (Kadcyla, T-DM1) is trastuzumab joined to a chemo drug. It takes the chemo straight to the cancer cells.</span></li><li><span>You get it by drip every 3 weeks, for 14 doses (about 10 months).</span></li><li><span>It replaces trastuzumab for the rest of your HER2 treatment.</span></li></ol>
+    </div>
+    <div class="why">
+      <div class="sec-head"><h2>Why this treatment?</h2></div>
+      <div class="whylist"><p class="row"><b>Cancer left at surgery</b> means a higher chance of it coming back.</p><p class="row"><b>Kadcyla</b> works better than trastuzumab in this setting.</p><p class="row"><b>The goal</b> is to lower the chance that the cancer comes back, and to give you the best chance of cure.</p></div>
+<p class="note-line">We check your heart with a scan before you start and every 3 months, as trastuzumab can weaken it.</p>    </div>
+  </div>
+
+  <section class="timeline solo phased">
+    <div class="sec-head"><h2>Your treatment timeline</h2><span class="hint">Times are approximate. Each dot is one treatment day.</span></div>
+    <div class="ph-rows">
+      <div class="ph-row">
+        <div class="tl-track">
+          <div class="tl-seg k-drug" style="left:0.0%; width:90.9%"><span class="txt">Kadcyla every 3 weeks · 14 doses</span><span class="pdots"><i style="left:1.19%"></i><i style="left:8.33%"></i><i style="left:15.48%"></i><i style="left:22.62%"></i><i style="left:29.76%"></i><i style="left:36.9%"></i><i style="left:44.05%"></i><i style="left:51.19%"></i><i style="left:58.33%"></i><i style="left:65.48%"></i><i style="left:72.62%"></i><i style="left:79.76%"></i><i style="left:86.9%"></i><i style="left:94.05%"></i></span></div>
+          <div class="tl-seg k-pause open" style="left:91.96%; width:7.21%"><span class="txt">Check-ups</span></div>
+        </div>
+      </div>
+      <div class="tl-axis"><span style="left:0.0%">Start</span><span style="left:28.26%">3 mo</span><span style="left:56.74%">6 mo</span><span style="left:85.0%">9 mo</span></div>
+    </div>
+    <div class="tl-detail">
+<div><span class="swatch k-drug"></span><span><b>Every 3 weeks:</b> a drip in the infusion center.</span></div><div><span class="swatch k-pause"></span><span><b>Checks:</b> blood tests before each dose and heart scans every 3 months.</span></div>    </div>
+    <p class="tl-foot"><b>At your visits:</b> Each visit is an IV drip in the infusion center. You get blood tests before each round. Scans every few months show how the cancer is responding.</p>
+  </section>
+
+  <section class="benefit">
+    <div class="sec-head"><h2>How much does it help?</h2><span class="hint">Results from the main study (KATHERINE)</span></div>
+    <p class="benefit-intro">Each picture shows 100 people with cancer left at surgery. Half got trastuzumab. Half got Kadcyla.</p>
+    <div class="arrays n1">
+      <div class="arr-card">
+        <h3>Alive without the cancer coming back<small>KATHERINE · at 3 years</small></h3>
+        <svg class="icons" viewBox="0 0 240 71" role="img" aria-label="88 of 100 with with kadcyla, versus 77 of 100 with trastuzumab"><g transform="translate(1,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(13,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(25,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(37,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(49,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(61,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(73,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(85,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(97,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(109,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(121,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(133,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(145,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(157,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(169,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(181,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(193,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(205,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(217,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(229,1)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(1,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(13,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(25,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(37,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(49,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(61,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(73,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(85,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(97,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(109,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(121,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(133,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(145,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(157,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(169,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(181,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(193,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(205,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(217,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(229,15)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(1,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(13,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(25,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(37,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(49,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(61,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(73,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(85,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(97,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(109,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(121,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(133,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(145,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(157,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(169,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(181,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(193,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(205,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(217,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(229,29)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(1,43)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(13,43)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(25,43)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(37,43)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(49,43)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(61,43)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(73,43)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(85,43)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(97,43)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(109,43)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(121,43)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(133,43)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(145,43)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(157,43)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(169,43)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(181,43)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(193,43)" fill="var(--chemo)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(205,43)" fill="var(--io)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(217,43)" fill="var(--io)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(229,43)" fill="var(--io)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(1,57)" fill="var(--io)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(13,57)" fill="var(--io)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(25,57)" fill="var(--io)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(37,57)" fill="var(--io)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(49,57)" fill="var(--io)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(61,57)" fill="var(--io)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(73,57)" fill="var(--io)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(85,57)" fill="var(--io)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(97,57)" fill="var(--rest)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(109,57)" fill="var(--rest)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(121,57)" fill="var(--rest)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(133,57)" fill="var(--rest)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(145,57)" fill="var(--rest)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(157,57)" fill="var(--rest)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(169,57)" fill="var(--rest)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(181,57)" fill="var(--rest)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(193,57)" fill="var(--rest)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(205,57)" fill="var(--rest)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(217,57)" fill="var(--rest)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g><g transform="translate(229,57)" fill="var(--rest)"><circle cx="5" cy="2.6" r="2.3"/><path d="M1.4 12.2 V8.6 a3.6 3.6 0 0 1 7.2 0 V12.2 Z"/></g></svg>
+        <p class="big">Trastuzumab: <b>77 in 100</b>. With Kadcyla: <b>88 in 100</b> <span class="plus">(+11)</span></p>
+      </div>
+    </div>
+    <div class="legend">
+<span><span class="swatch" style="background:var(--chemo)"></span>Good result with trastuzumab</span><span><span class="swatch" style="background:var(--io)"></span>Extra people with a good result because of Kadcyla</span><span><span class="swatch" style="background:var(--rest)"></span>Did not have this result</span>    </div>
+  </section>
+</section>
+
+<section class="page back" aria-label="Back page">
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">Side effects and when to call · Kadcyla after surgery</div>
+      <h1>Staying safe during treatment</h1>
+    </div>
+    <div class="mast-side"><span class="page-tag">Back</span></div>
+  </header>
+
+  <section>
+    <div class="sec-head"><h2>Side effects</h2><span class="hint">Most side effects can be treated, especially when caught early. Tell your team about any change.</span></div>
+    <div class="se-grid n1">
+      <div class="se-col chemo">
+        <div class="when">Any time during treatment</div>
+        <h3>From trastuzumab emtansine (Kadcyla)</h3>
+<div class="lk">Common</div><ul><li>Feeling tired</li><li>Low platelets. You may bruise or have nosebleeds.</li><li>Liver changes (we check your blood)</li><li>Mild upset stomach, headache</li></ul><div class="lk">Less common</div><ul><li>Numbness or tingling in hands or feet</li><li>Muscle or joint aches</li><li>Heart weakness (we check your heart)</li><li>Rare: lung swelling. Tell us about a new cough or shortness of breath.</li></ul>      </div>
+    </div>
+  </section>
+
+  <section class="callnow" aria-label="When to call">
+    <div class="bar"><h2>Call us right away if you have</h2><span>Day or night. Do not wait.</span></div>
+    <div class="body">
+      <ul><li>Nosebleeds that do not stop, or a lot of new bruises</li><li>Yellow skin or eyes</li><li>Shortness of breath when lying flat, a racing heartbeat, or swelling of the ankles</li><li>A temperature of 100.4°F (38°C) or higher, or shaking chills</li><li>New or worse cough, chest pain, or trouble breathing</li><li>Throwing up, or not able to keep fluids down for a day</li><li>Diarrhea 4 or more times a day more than usual</li><li>Bleeding that will not stop, or a lot of new bruises</li><li>Feeling very weak, dizzy, or faint</li></ul>
+      <p class="foot"><b>Call 911 for severe trouble breathing or chest pain.</b> Tell any doctor or emergency room that you are having chemo. A fever during chemo can be an emergency.</p>
+    </div>
+  </section>
+
+  <section class="tips"><div class="sec-head"><h2>Tips that help</h2></div><ul class="cols2"><li>Walk or move every day if you can. Exercise helps with tiredness and mood.</li><li>Keep a list of all your medicines, vitamins, and supplements. Show it at every visit.</li><li>Ask us before you get any vaccine.</li><li>Wash your hands often and stay away from people who are sick.</li><li>Drink plenty of fluids, and eat small meals often if your stomach is upset.</li><li>Ask about cold caps to reduce hair loss, and about wigs and head coverings.</li></ul></section>
+
+  <section class="contact">
+    <h2>Your care team</h2>
+    <div class="fields"><div class="f">Clinic</div><div class="f">My oncologist</div><div class="f">My nurse</div><div class="f">Nurse line (daytime)</div><div class="f">After hours and weekends</div><div class="f">Next visit</div></div>
+  </section>
+
+  <footer class="refs">
+    <b>Where these numbers come from.</b> Numbers are rounded to whole people out of 100. Studies show what happened to groups of people. Your own result may be different.
+    <ol><li>von Minckwitz G, et al. Trastuzumab emtansine for residual invasive HER2-positive breast cancer (KATHERINE). N Engl J Med. 2019;380(7):617-628.</li></ol>
+    <p class="disc"><b>Know your regimen.</b> This sheet does not replace advice from your care team. Draft 1 · November 2026.</p>
+  </footer>
+</section>
+</div></body></html>
