@@ -520,7 +520,7 @@ addEventListener("hashchange", () => { const k = location.hash.slice(1); if (BY[
 /* ---------- start ---------- */
 const withRegs = DATA.streams.filter(s => REGS.some(r => streamOf(r) === s.key));
 state.stream = DATA.streams.some(s => s.key === store.get("stream")) ? store.get("stream") : (withRegs[0] || DATA.streams[0]).key;
-const examples = ["Keytruda", "carbo pem", "adjuvant", "EGFR", "osimertinib", "small cell", "KEYNOTE-522"];
+const examples = ["carbo pem", "adjuvant", "EGFR", "osimertinib", "small cell", "KEYNOTE-522"];
 $("tries").innerHTML = "<span>Try</span>" + examples.filter(x => search(x).length).map(x => `<button data-try="${esc(x)}">${esc(x)}</button>`).join("");
 $("count").textContent = `${REGS.length} guides · ${DATA.cancers.length} cancer types · updated ${DATA.built}`;
 $("foot").innerHTML = `<b>Know your regimen.</b> Each guide has a plain version and a version with overall survival data. Survival is off by default. These guides support, and do not replace, advice from the care team.`;
