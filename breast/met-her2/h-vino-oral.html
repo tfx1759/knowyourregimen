@@ -70,7 +70,7 @@
 
 /* ---------- timeline ---------- */
 .timeline { background: var(--panel); border-radius: 6px; padding: .14in .16in .12in; --tl-h: 50px; --tl-fs: 9.8pt; --tl-dot: 6px; }
-.timeline.solo { --tl-h: 66px; --tl-fs: 11pt; --tl-dot: 8px; }
+.timeline.solo { --tl-h: 60px; --tl-fs: 11pt; --tl-dot: 8px; }
 .timeline .sec-head h2 { font-size: 14pt; }
 .timeline .sec-head .hint { font-size: 9.5pt; }
 .tl-grid { display: grid; grid-template-columns: 1.3in 1fr; column-gap: 12px; row-gap: 8px; align-items: center; }
@@ -168,6 +168,66 @@
   .no-print { display: none !important; }
 }
 
+/* ---------- simplified, more legible look (Chris, Nov 28 2026): cards, soft fills, larger text ---------- */
+.sheet-root { font-size: 10.3pt; line-height: 1.32; }
+.sec-head h2 { font-size: 13.5pt; }
+.sec-head .hint { font-size: 9pt; }
+.what ol { gap: 5px; }
+.what ol li { grid-template-columns: 22px 1fr; gap: 7px; }
+.what ol li::before { width: 21px; height: 21px; font-size: 10pt; background: var(--pine-soft); color: var(--pine); margin-top: -1px; }
+.whylist { gap: 5px; }
+.note-line { font-size: 9pt; border-left-width: 3px; }
+.timeline { border-radius: 12px; }
+.fact { border-radius: 10px; font-size: 9.2pt; padding: 8px 11px; }
+.arr-card h3 { font-size: 10.5pt; }
+.arr-card h3 small { font-size: 8.4pt; }
+.benefit-intro, .legend { font-size: 9pt; }
+
+.se-grid { gap: .1in; }
+.back { gap: .1in; }
+.se-col { background: #fff; border: 1px solid var(--rule); border-radius: 12px; padding: 8px 11px 8px; font-size: 9.4pt; gap: 4px; }
+.se-col .when { font-family: var(--f-body); font-weight: 700; font-size: 7.8pt; letter-spacing: .08em; }
+.se-col h3 { font-size: 11.5pt; border-bottom: 0; padding-bottom: 0; display: flex; align-items: center; gap: 7px; }
+.se-col h3::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--chemo); flex: none; }
+.se-col.immune h3::before { background: var(--io); }
+.se-col .lk { font-size: 8.8pt; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; margin-top: 3px; }
+.se-col ul, .organs { font-size: 9.4pt; }
+.se-stat { border-radius: 8px; font-size: 8.8pt; }
+
+.callnow { border: 0; border-radius: 12px; background: var(--alarm-wash); }
+.callnow .bar { background: transparent; padding: 11px 16px 2px; }
+.callnow .bar h2 { color: var(--alarm); font-size: 14pt; display: flex; align-items: center; gap: 8px; }
+.callnow .bar h2::before { content: "!"; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--alarm); color: var(--alarm);
+  font: 700 11pt/16px var(--f-body); text-align: center; flex: none; }
+.callnow .bar span { color: var(--alarm); }
+.callnow .body { padding: 6px 16px 12px 44px; gap: 4px 20px; }
+.callnow ul { font-size: 9.8pt; }
+.callnow li::before { border-radius: 50%; width: 6px; height: 6px; top: .5em; }
+.callnow .foot { background: transparent; border-top: 1px solid #e3b9a6; margin: 4px 0 0; padding: 7px 0 0; font-size: 9.4pt; }
+
+.tips { background: #fbebcf; border-radius: 12px; padding: 10px 16px 11px; }
+.tips .sec-head h2 { font-size: 13pt; }
+.cols2 { font-size: 9.6pt; }
+.tips li::marker { color: var(--io-deep); }
+.contact { border: 1px solid var(--rule); border-radius: 12px; padding: 10px 16px 12px; }
+.contact h2 { font-size: 12pt; }
+
+/* comparison sheets carry three drugs on one back page: tighter type there only */
+.tight { gap: .07in; }
+.tight .se-col { font-size: 8.8pt; padding: 6px 10px; }
+.tight .se-col ul, .tight .organs { font-size: 8.8pt; }
+.tight .callnow .bar { padding-top: 7px; }
+.tight .callnow .body { padding: 4px 14px 8px 16px; gap: 2px 16px; }
+.tight .callnow ul { font-size: 9pt; }
+.tight .callnow .foot { font-size: 8.8pt; }
+.tight .tips { padding: 7px 14px 8px; }
+.tight .cols2 { font-size: 8.8pt; }
+.tight .contact { padding: 7px 14px 8px; }
+.tight .contact .f { padding-top: 10px; }
+.front .intro { font-size: 10pt; }
+.front { gap: .11in; }
+.tl-detail { font-size: 9.7pt; margin-top: 8px; gap: 3px 18px; }
+
 /* Additions for the phased timeline (tools/build_phased.py). Loaded after sheet.css. */
 :root { --rt: #3d6b4c; --maint: #e9a23b; --pause: #ffffff; }
 .timeline.phased { --tl-h: 74px; --tl-fs: 12pt; --tl-dot: 9px; }
@@ -203,6 +263,68 @@
 /* short end segments (surgery, check-ups) are narrow: smaller, tighter text so the label stays inside the box */
 .tl-seg.k-pause, .tl-seg.k-done { font-size: 9pt; line-height: 1.05; padding: 0 3px; }
 .tl-seg.k-done:not(.open) { font-size: 8.5pt; padding: 0 1px; }
+
+/* ---------- page 2: how it is given ---------- */
+.given { gap: .12in; }
+.given h2 { font-size: 13pt; font-weight: 600; }
+.given .hint { font-size: 8.5pt; color: var(--ink-soft); }
+.gi { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.g-cycle { background: #fff; border: 1px solid var(--rule); border-radius: 12px; padding: .14in .18in .14in; }
+.g-cyhead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.g-strip { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 3px; }
+.g-day { height: 31px; border-radius: 5px; background: var(--rest); color: var(--ink-soft); font-size: 7.5pt; font-weight: 700;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 2px; position: relative; }
+.g-day .gi { position: absolute; top: 4px; left: 50%; width: 13px; height: 13px; margin-left: -6.5px; }
+.g-day.k-clinic { background: var(--pine); color: #fff; }
+.g-day.k-home { background: #fbebcf; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--io); }
+.g-day.k-maybe { background: #fbebcf; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--io); }
+.g-key { display: grid; gap: 6px 16px; margin-top: 9px; }
+.g-key.n1 { grid-template-columns: 1fr; } .g-key.n2 { grid-template-columns: 1fr 1fr; } .g-key.n3 { grid-template-columns: 1fr 1fr 1fr; }
+.g-key > div { display: grid; grid-template-columns: 12px 1fr; gap: 7px; align-items: start; }
+.g-key b { font-size: 9.5pt; }
+.g-key p { font-size: 8.8pt; color: var(--ink-soft); line-height: 1.3; margin-top: 1px; }
+.g-sw { width: 12px; height: 12px; border-radius: 3px; margin-top: 2px; background: var(--rest); box-shadow: inset 0 0 0 1px var(--ink-soft); }
+.g-sw.k-clinic { background: var(--pine); box-shadow: none; }
+.g-sw.k-home, .g-sw.k-maybe { background: #fbebcf; box-shadow: inset 0 0 0 1.5px var(--io); }
+
+.g-vhead { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.g-total { display: inline-flex; align-items: center; gap: 5px; font-size: 9pt; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 999px; padding: 1px 10px 1px 7px; }
+.g-total .gi { width: 13px; height: 13px; }
+.g-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; position: relative; }
+.g-steps.n2 { grid-template-columns: repeat(2, 1fr); max-width: 50%; } .g-steps.n3 { grid-template-columns: repeat(3, 1fr); max-width: 62%; }
+.g-steps.n4 { grid-template-columns: repeat(4, 1fr); } .g-steps.n5 { grid-template-columns: repeat(5, 1fr); }
+.g-steps.n6 { grid-template-columns: repeat(6, 1fr); }
+.g-steps.n7 { grid-template-columns: repeat(7, 1fr); } .g-steps.n8 { grid-template-columns: repeat(8, 1fr); }
+.g-steps.n7 .g-step, .g-steps.n8 .g-step { padding: 0 3px; }
+.g-steps.n7 .g-step b, .g-steps.n8 .g-step b { font-size: 9pt; }
+.g-steps.n7 .g-time, .g-steps.n8 .g-time { font-size: 7.6pt; padding: 0 5px; }
+.g-step { position: relative; padding: 0 7px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.g-step::before { content: ""; position: absolute; top: 22px; left: -50%; width: 100%; height: 2px; background: var(--rule); z-index: 0; }
+.g-step:first-child::before { display: none; }
+.g-ic { width: 46px; height: 46px; border-radius: 50%; background: var(--pine-soft); color: var(--pine); padding: 10px; position: relative; z-index: 1; border: 2px solid var(--paper); }
+.g-step.drug .g-ic { background: var(--pine); color: #fff; }
+.g-step.athome .g-ic { background: #fbebcf; color: #8a5a12; }
+.g-step b { font-size: 9.5pt; line-height: 1.2; margin-top: 2px; }
+.g-time { font-size: 8pt; font-weight: 700; background: var(--panel); border-radius: 999px; padding: 0 7px; }
+.g-step.drug .g-time { background: var(--pine-soft); }
+.g-step p { font-size: 8.5pt; color: var(--ink-soft); line-height: 1.28; }
+.g-note { font-size: 8.8pt; color: var(--ink-soft); margin-top: 8px; border-left: 3px solid var(--rule); padding-left: 8px; }
+
+.g-meds table { width: 100%; border-collapse: collapse; }
+.g-meds tr { border-top: 1px solid var(--rule); }
+.g-meds tr:last-child { border-bottom: 1px solid var(--rule); }
+.g-meds th { text-align: left; vertical-align: top; width: 38%; padding: 6px 10px 6px 0; font-weight: 400; font-size: 9.5pt; }
+.g-meds th .brand { color: var(--ink-soft); }
+.g-meds th .how { display: block; font-size: 8.6pt; color: var(--ink-soft); }
+.g-meds td { vertical-align: top; padding: 6px 0; font-size: 9.5pt; }
+
+.g-home { background: #fbebcf; border-radius: 12px; padding: .12in .18in; }
+.g-home h2 { display: flex; align-items: center; gap: 7px; font-size: 12pt; margin-bottom: 5px; }
+.g-home h2 .gi { width: 18px; height: 18px; color: #8a5a12; }
+.g-home ul { columns: 2; column-gap: .25in; font-size: 9.3pt; }
+.g-home li { break-inside: avoid; }
+.g-home li::marker { color: #8a5a12; }
 
 html,body{margin:0;background:#fff}</style></head><body><div class="sheet-root" id="sheet-h-vino-oral">
 <section class="page front" aria-label="Front page">
@@ -254,13 +376,83 @@ html,body{margin:0;background:#fff}</style></head><body><div class="sheet-root" 
 <div class="facts"><div class="fact"><b>About half</b>of people had their cancer shrink in these studies.</div><div class="fact"><b>At home</b>Capsules mean fewer drip visits.</div></div>  </section>
 </section>
 
-<section class="page back" aria-label="Back page">
+<section class="page given" aria-label="How it is given">
+  <header class="masthead">
+    <div>
+      <div class="eyebrow"><span class="kyr"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M53.73 28.56A22 22 0 1 1 35.44 10.27" fill="none" stroke="#1d5c58" stroke-width="8" stroke-linecap="round"/><circle cx="47.56" cy="16.44" r="7" fill="#e9a23b"/></svg>Know Your Regimen</span><span class="sep">|</span><span>How it is given · Trastuzumab and vinorelbine capsules</span></div>
+      <h1>How your treatment is given</h1>
+<p class="for">Each round is 3 weeks. You get trastuzumab at the clinic on day 1, and take vinorelbine capsules on day 1 and day 8.</p>    </div>
+    <div class="mast-side"><span class="page-tag">Page 2</span></div>
+  </header>
+
+  <section class="g-cycle">
+    <div class="g-cyhead"><h2>One round is 21 days</h2><span class="hint">Then it repeats, for as long as it helps.</span></div>
+    <div class="g-strip" style="--n: 21">
+<div class="g-day k-clinic"><span>1</span><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5h8v9.5a4 4 0 0 1-8 0z"/><path d="M12 16v5.5"/><path d="M10 6.5h4"/></svg></div><div class="g-day k-rest"><span>2</span></div><div class="g-day k-rest"><span>3</span></div><div class="g-day k-rest"><span>4</span></div><div class="g-day k-rest"><span>5</span></div><div class="g-day k-rest"><span>6</span></div><div class="g-day k-rest"><span>7</span></div><div class="g-day k-home"><span>8</span><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.6 8.6l4.8 6.8"/></svg></div><div class="g-day k-rest"><span>9</span></div><div class="g-day k-rest"><span>10</span></div><div class="g-day k-rest"><span>11</span></div><div class="g-day k-rest"><span>12</span></div><div class="g-day k-rest"><span>13</span></div><div class="g-day k-rest"><span>14</span></div><div class="g-day k-rest"><span>15</span></div><div class="g-day k-rest"><span>16</span></div><div class="g-day k-rest"><span>17</span></div><div class="g-day k-rest"><span>18</span></div><div class="g-day k-rest"><span>19</span></div><div class="g-day k-rest"><span>20</span></div><div class="g-day k-rest"><span>21</span></div>    </div>
+    <div class="g-key n3">
+<div><span class="g-sw k-clinic"></span><div><b>Day 1 · At the clinic</b><p>Blood test, trastuzumab by drip, and your vinorelbine capsules.</p></div></div><div><span class="g-sw k-home"></span><div><b>Day 8 · Capsule day</b><p>Blood test, then vinorelbine capsules. Your team tells you where.</p></div></div><div><span class="g-sw k-rest"></span><div><b>Other days · No treatment</b><p>Rest and recover before the next round.</p></div></div>    </div>
+  </section>
+
+  <section class="g-visit">
+    <div class="g-vhead"><h2>Day 1 at the clinic</h2><span class="g-total"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>About 2 hours the first time, then about 1 hour</span></div>
+    <ol class="g-steps n5">
+      <li class="g-step">
+        <div class="g-ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v13a2 2 0 0 0 4 0V3"/><path d="M10 10h4"/></svg></div>
+        <b>Blood test</b>
+<span class="g-time">Before each dose</span><p>Checks your blood counts.</p>      </li>
+      <li class="g-step">
+        <div class="g-ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.6 8.6l4.8 6.8"/></svg></div>
+        <b>Anti-sickness tablet</b>
+<span class="g-time">1 hour before</span><p>Taken before the capsules.</p>      </li>
+      <li class="g-step drug">
+        <div class="g-ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.6 8.6l4.8 6.8"/></svg></div>
+        <b>Vinorelbine capsules</b>
+<span class="g-time">Swallow whole</span><p>With water and a light snack.</p>      </li>
+      <li class="g-step drug">
+        <div class="g-ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5h8v9.5a4 4 0 0 1-8 0z"/><path d="M12 16v5.5"/><path d="M10 6.5h4"/></svg></div>
+        <b>Trastuzumab</b>
+<span class="g-time">90 min first time, 30 min after</span><p>By drip into a vein</p>      </li>
+      <li class="g-step athome">
+        <div class="g-ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11l8.5-7.5 8.5 7.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></div>
+        <b>Home the same day</b>
+      </li>
+    </ol>
+<p class="g-note">Some clinics give trastuzumab as a quick injection under the skin instead of a drip.</p>  </section>
+  <section class="g-visit">
+    <div class="g-vhead"><h2>Day 8: capsule day</h2></div>
+    <ol class="g-steps n3">
+      <li class="g-step">
+        <div class="g-ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v13a2 2 0 0 0 4 0V3"/><path d="M10 10h4"/></svg></div>
+        <b>Blood test</b>
+<span class="g-time">Before your dose</span>      </li>
+      <li class="g-step">
+        <div class="g-ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.6 8.6l4.8 6.8"/></svg></div>
+        <b>Anti-sickness tablet</b>
+<span class="g-time">1 hour before</span>      </li>
+      <li class="g-step drug">
+        <div class="g-ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.6 8.6l4.8 6.8"/></svg></div>
+        <b>Vinorelbine capsules</b>
+<span class="g-time">Swallow whole</span><p>With water and a light snack.</p>      </li>
+    </ol>
+  </section>
+
+  <section class="g-meds">
+    <div class="sec-head"><h2>The medicines</h2></div>
+    <table>
+<tr><th><b>Trastuzumab</b> <span class="brand">(Herceptin)</span><span class="how">Drip on day 1, every 3 weeks, or a shot under the skin.</span></th><td>Targets the HER2 protein on cancer cells and blocks the signals that help them grow.</td></tr><tr><th><b>Vinorelbine</b> <span class="brand">(Navelbine)</span><span class="how">Capsules by mouth on days 1 and 8.</span></th><td>A chemo that stops cancer cells from dividing.</td></tr><tr><th><b>Anti-sickness medicine</b><span class="how">A tablet 1 hour before each vinorelbine dose.</span></th><td>Prevents nausea. You also get tablets to take if you feel sick later.</td></tr><tr><th><b>Laxatives</b><span class="how">As your team tells you.</span></th><td>Prevent constipation, which vinorelbine often causes.</td></tr>    </table>
+  </section>
+
+  <section class="g-home">
+    <h2><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11l8.5-7.5 8.5 7.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>Tips for home</h2>
+    <ul><li>Swallow the capsules whole with a glass of water and a light snack. Do not chew, crush or open them.</li><li>If you chew a capsule by mistake, rinse your mouth with water.</li><li>If you forget a dose or vomit after taking it, call your team before you take any more.</li><li>Take your laxatives to prevent constipation.</li><li>You will have a heart scan before you start and about every 3 months.</li></ul>
+  </section>
+</section><section class="page back" aria-label="Back page">
   <header class="masthead">
     <div>
       <div class="eyebrow"><span class="kyr"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M53.73 28.56A22 22 0 1 1 35.44 10.27" fill="none" stroke="#1d5c58" stroke-width="8" stroke-linecap="round"/><circle cx="47.56" cy="16.44" r="7" fill="#e9a23b"/></svg>Know Your Regimen</span><span class="sep">|</span><span>Side effects and when to call · Trastuzumab and vinorelbine capsules</span></div>
       <h1>Staying safe during treatment</h1>
     </div>
-    <div class="mast-side"><span class="page-tag">Back</span></div>
+    <div class="mast-side"><span class="page-tag">Page 3</span></div>
   </header>
 
   <section>
@@ -285,7 +477,6 @@ html,body{margin:0;background:#fff}</style></head><body><div class="sheet-root" 
     </div>
   </section>
 
-  <section class="tips"><div class="sec-head"><h2>Tips that help</h2></div><ul class="cols2"><li>Swallow the capsules whole with food and water. Do not chew or open them.</li><li>Take the laxatives we give you to prevent constipation.</li><li>Walk or move every day if you can. Exercise helps with tiredness and mood.</li><li>Keep a list of all your medicines, vitamins, and supplements. Show it at every visit.</li><li>Ask us before you get any vaccine.</li></ul></section>
 
   <section class="contact">
     <h2>Your care team</h2>
