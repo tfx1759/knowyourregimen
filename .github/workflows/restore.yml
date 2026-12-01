@@ -1,0 +1,63 @@
+# Put the live site back to an earlier restore point.
+# Actions tab > "Restore site" > Run workflow, enter the restore point and type RESTORE.
+# This adds a new commit on main (nothing is deleted), so it can itself be undone.
+name: Restore site
+
+on:
+  workflow_dispatch:
+    inputs:
+      restore_point:
+        description: "Restore point to go back to, e.g. site-2026-12-01 (list: Code > Tags)"
+        required: true
+      confirm:
+        description: "Type RESTORE to confirm"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency: restore
+
+jobs:
+  restore:
+    if: github.repository == 'tfx1759/knowyourregimen'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Restore
+        env:
+          TAG: ${{ inputs.restore_point }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          set -euo pipefail
+          if [ "$CONFIRM" != "RESTORE" ]; then echo "::error::Type RESTORE in the confirm box to go ahead."; exit 1; fi
+          git fetch --tags --force origin
+          if ! [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]] || ! git rev-parse -q --verify "refs/tags/$TAG^{commit}" >/dev/null; then
+            echo "::error::No restore point named '$TAG'. Available: $(git tag -l 'site-*' | tr '\n' ' ')"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          before=$(git rev-parse HEAD)
+
+          # Save the current site first, so this restore can be undone.
+          safety="site-$(date -u +%Y-%m-%d-%H%M)-before-restore"
+          git tag -a "$safety" -m "Site just before restoring to $TAG" "$before"
+
+          # Take every site file from the restore point, but keep the current
+          # custom domain (CNAME) and these workflows.
+          git read-tree -u --reset "$TAG"
+          git checkout "$before" -- .github
+          if git cat-file -e "$before:CNAME" 2>/dev/null; then git checkout "$before" -- CNAME; fi
+
+          if git diff --cached --quiet "$before"; then
+            echo "The live site already matches $TAG. Nothing to do."
+            exit 0
+          fi
+          git commit -q -m "Restore site to $TAG"
+          git push origin "refs/tags/$safety" HEAD:main
+          echo "Restored to $TAG. The previous site is saved as $safety."
