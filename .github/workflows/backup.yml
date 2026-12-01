@@ -23,7 +23,7 @@ jobs:
     if: github.repository == 'tfx1759/knowyourregimen'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
           fetch-depth: 0
@@ -59,4 +59,6 @@ jobs:
           url="https://x-access-token:${BACKUP_TOKEN}@github.com/tfx1759/knowyourregimen_backup.git"
           # No force: if main's history was ever overwritten, this push is refused
           # and the backup keeps the older history instead of copying the damage.
-          git push "$url" refs/remotes/origin/main:refs/heads/main 'refs/tags/*:refs/tags/*'
+          # checkout saved this repo's own token as a header for github.com, which
+          # would override BACKUP_TOKEN; clear it for this push only.
+          git -c http.https://github.com/.extraheader= push "$url" refs/remotes/origin/main:refs/heads/main 'refs/tags/*:refs/tags/*'
