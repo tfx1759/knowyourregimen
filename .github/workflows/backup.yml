@@ -1,0 +1,62 @@
+# Monthly (or on request) restore point + copy to the private backup repo.
+# Run by hand: Actions tab > "Back up site" > Run workflow.
+name: Back up site
+
+on:
+  schedule:
+    - cron: "17 6 1 * *" # 06:17 UTC on the 1st of each month
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Optional note to save with this restore point"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency: backup
+
+jobs:
+  backup:
+    # This file is copied into the backup repo too; only run it in the live repo.
+    if: github.repository == 'tfx1759/knowyourregimen'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Tag today's site as a restore point
+        env:
+          NOTE: ${{ inputs.note }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --tags --force origin
+          existing=$(git tag --points-at HEAD -l 'site-*' | head -n1)
+          if [ -n "$existing" ]; then
+            echo "The current site is already saved as $existing."
+          else
+            base="site-$(date -u +%Y-%m-%d)"; tag="$base"; n=2
+            while git rev-parse -q --verify "refs/tags/$tag" >/dev/null; do tag="$base-$n"; n=$((n+1)); done
+            git tag -a "$tag" -m "Restore point $tag${NOTE:+: $NOTE}"
+            git push origin "refs/tags/$tag"
+            echo "Saved restore point $tag."
+          fi
+
+      - name: Copy history and restore points to the backup repo
+        env:
+          BACKUP_TOKEN: ${{ secrets.BACKUP_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BACKUP_TOKEN:-}" ]; then
+            echo "::error::The BACKUP_TOKEN secret is missing. See 'Backups and restore points' in README.md."
+            exit 1
+          fi
+          url="https://x-access-token:${BACKUP_TOKEN}@github.com/tfx1759/knowyourregimen_backup.git"
+          # No force: if main's history was ever overwritten, this push is refused
+          # and the backup keeps the older history instead of copying the damage.
+          git push "$url" refs/remotes/origin/main:refs/heads/main 'refs/tags/*:refs/tags/*'
