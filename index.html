@@ -185,6 +185,12 @@ footer.site .wrap { padding-block: 36px 44px; }
 footer.site .logo b { font-size: 1.15rem; }
 footer.site .logo svg { width: 26px; height: 26px; }
 footer.site p { margin: 14px 0 0; max-width: 70ch; }
+footer.site a { color: var(--pine); text-underline-offset: 3px; }
+.legal { max-width: 72ch; padding-bottom: 8px; }
+.legal h2 { font-size: 1.3rem; margin: 30px 0 8px; }
+.legal p, .legal li { line-height: 1.6; }
+.legal ul { padding-left: 1.2em; margin: 8px 0; }
+.legal .callout { background: var(--pine-soft); border-radius: 14px; padding: 16px 20px; margin-top: 22px; }
 footer.site .by { font-size: .85rem; margin-top: 10px; }
 
 /* preview drawer */
@@ -247,7 +253,7 @@ body.searching .bigsearch { margin-top: 0; }
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
     <input id="q2" type="search" autocomplete="off" spellcheck="false" placeholder="Search guides" aria-label="Search guides">
   </div>
-  <nav class="sitenav" aria-label="Site"><a href="#browse" data-go="browse">Cancer types</a><a href="#how" data-go="how">How guides work</a></nav>
+  <nav class="sitenav" aria-label="Site"><a href="#browse" data-go="browse">Cancer types</a><a href="#how" data-go="how">How guides work</a><a href="#disclaimer" data-go="disclaimer">Disclaimer</a></nav>
 </div></div>
 
 <div id="homehero" class="wrap hero">
@@ -275,7 +281,7 @@ body.searching .bigsearch { margin-top: 0; }
 
 <footer class="site"><div class="wrap">
   <a class="logo" href="#" data-go="home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M53.73 28.56A22 22 0 1 1 35.44 10.27" fill="none" stroke="var(--pine)" stroke-width="8" stroke-linecap="round"></path><circle cx="47.56" cy="16.44" r="7" fill="var(--gold)"></circle></svg><b>Know Your Regimen</b></a>
-  <p>For education only. Always follow the instructions your own care team gives you. Each guide has a plain version and a version that adds overall survival results from the main study.</p>
+  <p>For education only. Always follow the instructions your own care team gives you. AI tools were used to help make these guides, and errors are possible. <a href="#disclaimer" data-go="disclaimer">Read the full disclaimer</a>.</p>
   <div class="by">Created by Chris Z. Thomas, MD · <span id="count"></span></div>
 </div></footer>
 
@@ -513,20 +519,41 @@ function renderSearch() {
     <div class="grid">${res.map((x, i) => card(x.r, { where: true, hits: x.hits, kb: i === state.kb })).join("")}</div></div>`;
 }
 
+function renderDisclaimer() {
+  $("main").innerHTML = `<div class="wrap">
+    <div class="crumbs"><a data-go="home">Home</a><span class="sep">›</span>Disclaimer</div>
+    <div class="pagehead"><h1>About these guides</h1><p>How the Know Your Regimen handouts are made, and how to use them.</p></div>
+    <div class="legal">
+      <h2>Made with care, for understanding</h2>
+      <p>Each guide was prepared with care by a medical oncologist. The aim is to help patients and families understand a treatment plan: what the treatment is, how it is given, what the main studies found, and when to call the care team. The guides use plain language and simple pictures so that the main points are easy to follow.</p>
+      <h2>Not a complete reference</h2>
+      <p>The guides are deliberately short. They describe the most common and most important side effects, not every possible side effect, and they leave out many details that matter for individual care. For complete information, refer to your care team and to the product information for each medicine.</p>
+      <h2>Errors are possible</h2>
+      <p>Artificial intelligence (AI) tools were used to help write, design and check these guides. Every effort has been made to keep them accurate and up to date, but errors and omissions are possible, and medical knowledge changes over time. Study results are rounded and describe groups of people, so your own result may be different.</p>
+      <h2>Your care team comes first</h2>
+      <ul>
+        <li>These guides are for education only. They are not medical advice and do not replace a conversation with your doctor, nurse or pharmacist.</li>
+        <li>Your own treatment plan, doses and schedule may differ from what a guide shows. Always follow the instructions your care team gives you.</li>
+        <li>Please ask your care team about anything that is unclear, or anything in a guide that does not match what you were told.</li>
+      </ul>
+      <p class="callout"><b>In an emergency,</b> call your local emergency number. If you have a fever or feel very unwell during treatment, contact your care team straight away. Do not wait to look it up.</p>
+    </div></div>`;
+}
+
 function render() {
   const searching = state.view === "search";
   document.body.classList.toggle("searching", searching);
-  $("homehero").hidden = state.view === "cancer";
+  $("homehero").hidden = state.view === "cancer" || state.view === "disclaimer";
   $("minisearch").hidden = state.view !== "cancer";
   $("clear").hidden = !state.q;
-  if (searching) renderSearch(); else if (state.view === "cancer") renderCancer(); else renderHome();
+  if (searching) renderSearch(); else if (state.view === "cancer") renderCancer(); else if (state.view === "disclaimer") renderDisclaimer(); else renderHome();
 }
 function go(view, page) {
   state.view = view; state.kb = -1;
   if (view !== "search") { state.q = ""; $("q").value = ""; $("q2").value = ""; }
   if (view === "cancer" && page !== state.page) { state.page = page; state.subtype = null; state.setting = null; }
   render();
-  const h = view === "cancer" ? "#c/" + state.page : "";
+  const h = view === "cancer" ? "#c/" + state.page : view === "disclaimer" ? "#disclaimer" : "";
   if (location.hash !== h && !(view === "home" && !location.hash)) history.replaceState(null, "", h || location.pathname + location.search);
 }
 
@@ -599,6 +626,7 @@ document.addEventListener("click", e => {
   if (t.dataset.go) {
     e.preventDefault(); closePreview();
     if (t.dataset.go === "home") { go("home"); window.scrollTo({ top: 0 }); return; }
+    if (t.dataset.go === "disclaimer") { go("disclaimer"); window.scrollTo({ top: 0 }); return; }
     if (state.view !== "home") go("home");
     $(t.dataset.go)?.scrollIntoView({ behavior: "smooth" }); return;
   }
@@ -616,6 +644,7 @@ $("frame").addEventListener("load", fit);
 addEventListener("resize", () => { if (current) fit(); });
 function fromHash() {
   const h = decodeURIComponent(location.hash.slice(1));
+  if (h === "disclaimer") { go("disclaimer"); return true; }
   if (h.startsWith("c/") && (C[h.slice(2)] || h.startsWith("c/stream:"))) { go("cancer", h.slice(2)); return true; }
   if (BY[h]) { go("cancer", BY[h].cancer); openPreview(h); return true; }
   return false;
